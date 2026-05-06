@@ -1,23 +1,45 @@
 package org.example;
+
 public class Main {
 
-    // Method to convert slot to row and column
-    public static int[] convertSlot(int slot) {
+    // UC5 - Validate Move
+    public static boolean isValidMove(char[][] board, int row, int col) {
 
-        int row = (slot - 1) / 3;
-        int col = (slot - 1) % 3;
+        // Null check
+        if (board == null) {
+            return false;
+        }
 
-        return new int[]{row, col}; // return both values
+        // Boundary check (dynamic)
+        if (row < 0 || row >= board.length || col < 0 || col >= board[0].length) {
+            System.out.println("Out of bounds!");
+            return false;
+        }
+
+        // Cell check
+        if (board[row][col] != '-') {
+            System.out.println("Cell already occupied!");
+            return false;
+        }
+
+        return true;
     }
 
     public static void main(String[] args) {
 
-        int slot = 5; // Example input
+        char[][] board = {
+                {'X', '-', 'O'},
+                {'-', 'X', '-'},
+                {'-', '-', 'O'}
+        };
 
-        int[] position = convertSlot(slot);
+        int row = 1;
+        int col = 1;
 
-        System.out.println("Slot: " + slot);
-        System.out.println("Row: " + position[0]);
-        System.out.println("Column: " + position[1]);
+        if (isValidMove(board, row, col)) {
+            System.out.println("Move accepted");
+        } else {
+            System.out.println("Invalid move, try again");
+        }
     }
 }
