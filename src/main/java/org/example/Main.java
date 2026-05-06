@@ -1,22 +1,23 @@
 package org.example;
-import java.util.Scanner;
-
 public class Main {
 
-    // Method to get slot number from user
-    public static int getSlot() {
-        Scanner sc = new Scanner(System.in);
+    // Method to convert slot to row and column
+    public static int[] convertSlot(int slot) {
 
-        System.out.print("Enter slot number (1-9): ");
-        int slot = sc.nextInt();
+        int row = (slot - 1) / 3;
+        int col = (slot - 1) % 3;
 
-        return slot; // Return the entered value
+        return new int[]{row, col}; // return both values
     }
 
     public static void main(String[] args) {
 
-        int userSlot = getSlot(); // Call method
+        int slot = 5; // Example input
 
-        System.out.println("You selected slot: " + userSlot);
+        int[] position = convertSlot(slot);
+
+        System.out.println("Slot: " + slot);
+        System.out.println("Row: " + position[0]);
+        System.out.println("Column: " + position[1]);
     }
 }
